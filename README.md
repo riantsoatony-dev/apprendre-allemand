@@ -2,6 +2,10 @@
 
 > Apprenez l'allemand de A1 à B2 grâce à des mini-jeux interactifs. PWA installable sur tous les appareils (Windows, macOS, Linux, Android, iOS).
 
+🔗 **[Essayer DeutschPlay](https://votre-app.onrender.com)**
+
+Sur Android : ouvrez le lien dans Chrome, puis menu ⋮ → « Ajouter à l'écran d'accueil ».
+
 ## ✨ Fonctionnalités
 
 - **Quiz de vocabulaire** — Traduction FR ↔ DE, 4 niveaux (A1 à B2)
