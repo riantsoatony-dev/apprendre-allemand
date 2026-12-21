@@ -1,0 +1,184 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — DeutschPlay
+ * Modern indigo + amber, with soft warm surfaces. Avoid purple.
+ * All tokens in oklch. Add new colors here, then use the generated utilities.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.06);
+  --shadow-glow: 0 10px 40px -10px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.985 0.01 80);
+  --foreground: oklch(0.18 0.03 265);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 265);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 265);
+
+  --primary: oklch(0.45 0.18 265);
+  --primary-glow: oklch(0.65 0.18 265);
+  --primary-foreground: oklch(0.99 0.005 80);
+
+  --secondary: oklch(0.95 0.02 80);
+  --secondary-foreground: oklch(0.22 0.04 265);
+
+  --muted: oklch(0.96 0.01 80);
+  --muted-foreground: oklch(0.5 0.02 265);
+
+  --accent: oklch(0.78 0.16 70);   /* warm amber */
+  --accent-foreground: oklch(0.2 0.04 60);
+
+  --success: oklch(0.7 0.15 155);
+  --success-foreground: oklch(0.12 0.02 155);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.9 0.01 80);
+  --input: oklch(0.92 0.01 80);
+  --ring: oklch(0.55 0.16 265);
+}
+
+.dark {
+  --background: oklch(0.16 0.025 265);
+  --foreground: oklch(0.97 0.01 80);
+
+  --card: oklch(0.21 0.03 265);
+  --card-foreground: oklch(0.97 0.01 80);
+
+  --popover: oklch(0.21 0.03 265);
+  --popover-foreground: oklch(0.97 0.01 80);
+
+  --primary: oklch(0.72 0.16 265);
+  --primary-glow: oklch(0.82 0.14 265);
+  --primary-foreground: oklch(0.15 0.03 265);
+
+  --secondary: oklch(0.27 0.03 265);
+  --secondary-foreground: oklch(0.97 0.01 80);
+
+  --muted: oklch(0.26 0.025 265);
+  --muted-foreground: oklch(0.72 0.02 265);
+
+  --accent: oklch(0.78 0.16 70);
+  --accent-foreground: oklch(0.18 0.04 60);
+
+  --success: oklch(0.74 0.15 155);
+  --success-foreground: oklch(0.14 0.02 155);
+
+  --destructive: oklch(0.68 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.16 265);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background:
+      radial-gradient(1200px 600px at 100% -10%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%),
+      var(--color-background);
+    color: var(--color-foreground);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility card-elevated {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  color: var(--color-primary-foreground);
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-primary-glow));
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); opacity: 0.95; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-lg);
+  font-weight: 500;
+  color: var(--color-foreground);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+  &:hover { background-color: var(--color-secondary); }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: color-mix(in oklab, var(--accent) 20%, transparent);
+  color: var(--accent-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}

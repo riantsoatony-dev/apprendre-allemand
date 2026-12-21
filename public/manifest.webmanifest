@@ -1,0 +1,17 @@
+{
+  "name": "DeutschPlay — Apprendre l'allemand en jouant",
+  "short_name": "DeutschPlay",
+  "description": "Apprenez l'allemand de A1 à B2 avec des mini-jeux interactifs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#3a2bb8",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "games"],
+  "lang": "fr"
+}
